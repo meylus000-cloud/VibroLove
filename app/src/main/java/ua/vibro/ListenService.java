@@ -79,7 +79,12 @@ public class ListenService extends Service {
     private void vibrate() {
         Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         AudioAttributes a = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build();
-        long[] pattern = {0, 600, 200, 600};
+        long[] pattern = {
+        0, 600, 400, 600,   // 1
+        600, 600, 400, 600, // 2
+        600, 600, 400, 600, // 3
+        600, 600, 400, 600  // 4
+};
         if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createWaveform(pattern, -1), a);
         else v.vibrate(pattern, -1, a);
     }
